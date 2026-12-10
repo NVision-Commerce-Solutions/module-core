@@ -13,6 +13,15 @@
             </argument>
         </arguments>
     </type>
+    <type name="Magento\Config\Model\Config\TypePool">
+        <arguments>
+            <argument name="sensitive" xsi:type="array">
+                <item name="commerce365config_general/hub/hub_secretkey" xsi:type="string">1</item>
+                <item name="commerce365config_advanced/bc_config/password" xsi:type="string">1</item>
+                <item name="commerce365config_advanced/bc_config/client_secret" xsi:type="string">1</item>
+            </argument>
+        </arguments>
+    </type>
     <virtualType name="Commerce365CoreModuleVersion" type="Commerce365\Core\Service\Module\Version">
         <arguments>
             <argument name="packageName" xsi:type="string">commerce365/module-core</argument>

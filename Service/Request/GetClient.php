@@ -24,8 +24,7 @@ class GetClient
 
         return new Client([
             'base_uri' => $hubUrl . 'api/',
-            'verify' => false,
-            'allow_redirects' => true,
+            'allow_redirects' => false,
             'http_errors' => false,
             'headers' => [
                 'Accept' => 'application/json',

@@ -10,6 +10,8 @@ use Magento\Framework\Message\ManagerInterface;
 
 class OAuthCheck extends Action
 {
+    public const ADMIN_RESOURCE = 'Commerce365_Core::config';
+
     private AdvancedConfig $advancedConfig;
     private RefreshOAuthToken $refreshOAuthToken;
 
@@ -48,10 +50,5 @@ class OAuthCheck extends Action
 
             return $this->resultRedirectFactory->create()->setUrl($this->_redirect->getRefererUrl());
         }
-    }
-
-    protected function _isAllowed(): bool
-    {
-        return true;
     }
 }

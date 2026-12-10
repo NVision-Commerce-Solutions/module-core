@@ -10,6 +10,8 @@ use Magento\Framework\Message\ManagerInterface;
 
 class Check extends Action
 {
+    public const ADMIN_RESOURCE = 'Commerce365_Core::config';
+
     private Post $post;
     private MainConfig $mainConfig;
 
@@ -60,10 +62,5 @@ class Check extends Action
             $this->messageManager->addErrorMessage($e->getMessage());
             return $this->resultRedirectFactory->create()->setUrl($this->_redirect->getRefererUrl());
         }
-    }
-
-    protected function _isAllowed(): bool
-    {
-        return true;
     }
 }

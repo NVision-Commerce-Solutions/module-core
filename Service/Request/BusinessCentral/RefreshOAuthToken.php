@@ -63,8 +63,7 @@ class RefreshOAuthToken
         ];
 
         $client = new Client([
-            'verify' => false,
-            'allow_redirects' => true,
+            'allow_redirects' => false,
             'http_errors' => false,
             'headers' => [
                 'Accept' => '*/*',

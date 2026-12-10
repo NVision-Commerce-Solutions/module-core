@@ -6,6 +6,7 @@ namespace Commerce365\Core\Model;
 
 use Commerce365\Core\Model\Config\Source\AuthType;
 use Magento\Framework\App\Config\ScopeConfigInterface;
+use Magento\Framework\Encryption\EncryptorInterface;
 use Magento\Store\Model\ScopeInterface;
 
 class AdvancedConfig
@@ -21,7 +22,10 @@ class AdvancedConfig
     private const XML_PATH_USERNAME = 'bc_config/username';
     private const XML_PATH_PASSWORD = 'bc_config/password';
 
-    public function __construct(private readonly ScopeConfigInterface $scopeConfig) {}
+    public function __construct(
+        private readonly ScopeConfigInterface $scopeConfig,
+        private readonly EncryptorInterface $encryptor
+    ) {}
 
     public function isBCOAuth($storeId = null): bool
     {
@@ -56,7 +60,7 @@ class AdvancedConfig
 
     public function getClientSecret()
     {
-        return $this->getConfigValue(self::XML_PATH_CLIENT_SECRET);
+        return $this->decrypt($this->getConfigValue(self::XML_PATH_CLIENT_SECRET));
     }
 
     public function getEndpoint()
@@ -87,6 +91,20 @@ class AdvancedConfig
 
     public function getPassword()
     {
-        return $this->getConfigValue(self::XML_PATH_PASSWORD);
+        return $this->decrypt($this->getConfigValue(self::XML_PATH_PASSWORD));
+    }
+    /**
+     * Decrypts a stored secret. A value saved before the data patch ran is returned as is.
+     *
+     * @param mixed $value
+     * @return mixed
+     */
+    private function decrypt($value)
+    {
+        if (!is_string($value) || $value === '' || preg_match('/^\d+:\d+:/', $value) !== 1) {
+            return $value;
+        }
+
+        return $this->encryptor->decrypt($value);
     }
 }

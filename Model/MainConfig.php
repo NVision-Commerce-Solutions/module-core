@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Commerce365\Core\Model;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
+use Magento\Framework\Encryption\EncryptorInterface;
 
 class MainConfig
 {
@@ -15,7 +16,10 @@ class MainConfig
     private const XML_PATH_CONFIGURABLE_IMAGE_ENABLED = 'configurable_image/enabled';
     private const XML_PATH_CONFIGURABLE_IMAGE_REPLACE = 'configurable_image/replace_existing';
 
-    public function __construct(private readonly ScopeConfigInterface $scopeConfig) {}
+    public function __construct(
+        private readonly ScopeConfigInterface $scopeConfig,
+        private readonly EncryptorInterface $encryptor
+    ) {}
 
     public function getIncludeNonWebOrders()
     {
@@ -34,7 +38,7 @@ class MainConfig
 
     public function getHubSecretKey()
     {
-        return $this->getConfigValue(self::XML_PATH_HUB_SECRETKEY, 'website');
+        return $this->decrypt($this->getConfigValue(self::XML_PATH_HUB_SECRETKEY, 'website'));
     }
 
     public function isConfigurableImageEnabled()
@@ -50,5 +54,19 @@ class MainConfig
     public function getConfigValue($path, $scope)
     {
         return $this->scopeConfig->getValue('commerce365config_general/' . $path, $scope);
+    }
+    /**
+     * Decrypts a stored secret. A value saved before the data patch ran is returned as is.
+     *
+     * @param mixed $value
+     * @return mixed
+     */
+    private function decrypt($value)
+    {
+        if (!is_string($value) || $value === '' || preg_match('/^\d+:\d+:/', $value) !== 1) {
+            return $value;
+        }
+
+        return $this->encryptor->decrypt($value);
     }
 }

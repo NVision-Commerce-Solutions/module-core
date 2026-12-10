@@ -12,6 +12,7 @@ class AbstractList extends Template
     protected const VIEW_URL = '';
     protected const URL = '';
     private const SEARCH_STRING_PARAM = 'searchString';
+    private const MAX_PAGE_SIZE = 100;
 
     /**
      * @param $id
@@ -32,12 +33,15 @@ class AbstractList extends Template
 
     public function getPage()
     {
-        return $this->getRequest()->getParam('page') ?? 1;
+        return max(1, (int) $this->getRequest()->getParam('page', 1));
     }
 
     public function getPageSize()
     {
-        return $this->getRequest()->getParam('pageSize') ?? SalesDocumentInterface::DEFAULT_PAGE_SIZE;
+        // Never sent by the storefront; bound it so a crafted URL cannot request huge pages from the ERP
+        $pageSize = (int) $this->getRequest()->getParam('pageSize', SalesDocumentInterface::DEFAULT_PAGE_SIZE);
+
+        return min(max(1, $pageSize), self::MAX_PAGE_SIZE);
     }
 
     public function getPreviousPageUrl(): string
@@ -72,7 +76,9 @@ class AbstractList extends Template
 
     public function getSearchString()
     {
-        return $this->getRequest()->getParam(self::SEARCH_STRING_PARAM);
+        $searchString = $this->getRequest()->getParam(self::SEARCH_STRING_PARAM, '');
+
+        return is_string($searchString) ? trim($searchString) : '';
     }
 
     /**

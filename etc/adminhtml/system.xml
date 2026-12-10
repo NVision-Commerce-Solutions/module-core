@@ -18,8 +18,9 @@
                 <field id="hub_appid" translate="label" type="text" sortOrder="2" showInDefault="1" showInWebsite="0" showInStore="0">
                     <label>App ID</label>
                 </field>
-                <field id="hub_secretkey" translate="label" type="password" sortOrder="3" showInDefault="1" showInWebsite="0" showInStore="0">
+                <field id="hub_secretkey" translate="label" type="obscure" sortOrder="3" showInDefault="1" showInWebsite="0" showInStore="0">
                     <label>Secret Key</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
                 </field>
                 <field id="check_connection" translate="label comment" type="button" sortOrder="4" showInDefault="1" showInWebsite="0" showInStore="0">
                     <frontend_model>Commerce365\Core\Block\Adminhtml\System\Config\Buttons\CheckConnection</frontend_model>
@@ -93,8 +94,9 @@
                         <field id="enabled">1</field>
                     </depends>
                 </field>
-                <field id="password" translate="label" type="password" sortOrder="16" showInDefault="1" showInWebsite="0" showInStore="0">
+                <field id="password" translate="label" type="obscure" sortOrder="16" showInDefault="1" showInWebsite="0" showInStore="0">
                     <label>Password</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
                     <validate>required-entry</validate>
                     <depends>
                         <field id="auth_type">base</field>
@@ -131,8 +133,9 @@
                         <field id="enabled">1</field>
                     </depends>
                 </field>
-                <field id="client_secret" translate="label" type="password" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                <field id="client_secret" translate="label" type="obscure" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
                     <label>OAuth Client Secret</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
                     <validate>required-entry</validate>
                     <depends>
                         <field id="auth_type">oauth</field>

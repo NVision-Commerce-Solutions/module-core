@@ -9,6 +9,9 @@ use GuzzleHttp\Exception\GuzzleException;
 
 class Get
 {
+    private const CONNECT_TIMEOUT_SECONDS = 5;
+    private const TIMEOUT_SECONDS = 15;
+
     public function __construct(
         private readonly GetClient $getClient,
         private readonly ProcessResponse $processResponse
@@ -25,7 +28,11 @@ class Get
             return [];
         }
 
-        $response = $client->get($endpoint, ['query' => $query]);
+        $response = $client->get($endpoint, [
+            'query' => $query,
+            'connect_timeout' => self::CONNECT_TIMEOUT_SECONDS,
+            'timeout' => self::TIMEOUT_SECONDS,
+        ]);
 
         return $this->processResponse->execute($response);
     }
